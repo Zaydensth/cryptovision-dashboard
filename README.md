@@ -6,6 +6,9 @@ A live cryptocurrency tracking dashboard powered by the CoinGecko API. Track pri
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![CoinGecko](https://img.shields.io/badge/API-CoinGecko-8DC63F?style=flat)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit-brightgreen?style=flat)](https://zaydensth.github.io/cryptovision-dashboard/)
+
+🌐 **[View Live Demo](https://zaydensth.github.io/cryptovision-dashboard/)**
 
 ---
 
