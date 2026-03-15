@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVision — Real-Time Crypto Dashboard</title>
+    <meta name="description"
+        content="Track cryptocurrency prices, market caps, and trends in real-time with CryptoVision.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Ambient Effects -->
+    <div class="bg-ambient">
+        <div class="bg-glow bg-glow-1"></div>
+        <div class="bg-glow bg-glow-2"></div>
+        <div class="bg-glow bg-glow-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">CryptoVision</span>
+            </div>
+            <div class="header-info">
+                <div class="market-status">
+                    <span class="status-dot"></span>
+                    <span>Live</span>
+                </div>
+                <div class="last-updated" id="lastUpdated">
+                    Updated: --:--:--
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+        <div class="container">
+
+            <!-- Market Overview Cards -->
+            <section class="market-overview" id="marketOverview">
+                <div class="overview-card total-mcap">
+                    <div class="overview-card-icon">📊</div>
+                    <div class="overview-label">Total Market Cap</div>
+                    <div class="overview-value" id="totalMcap">Loading...</div>
+                    <div class="overview-change" id="totalMcapChange"></div>
+                </div>
+                <div class="overview-card total-vol">
+                    <div class="overview-card-icon">📈</div>
+                    <div class="overview-label">24h Volume</div>
+                    <div class="overview-value" id="totalVolume">Loading...</div>
+                </div>
+                <div class="overview-card btc-dom">
+                    <div class="overview-card-icon">₿</div>
+                    <div class="overview-label">BTC Dominance</div>
+                    <div class="overview-value" id="btcDominance">Loading...</div>
+                    <div class="overview-bar">
+                        <div class="bar-fill" id="btcDomBar"></div>
+                    </div>
+                </div>
+                <div class="overview-card active-coins">
+                    <div class="overview-card-icon">🪙</div>
+                    <div class="overview-label">Active Coins</div>
+                    <div class="overview-value" id="activeCoins">Loading...</div>
+                </div>
+            </section>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+
+                <!-- Price Chart Section -->
+                <section class="chart-section">
+                    <div class="chart-header">
+                        <div class="chart-title-area">
+                            <h2 id="chartCoinName">Bitcoin</h2>
+                            <span class="chart-price" id="chartPrice">$--</span>
+                            <span class="chart-change" id="chartChange"></span>
+                        </div>
+                        <div class="chart-timeframes">
+                            <button class="tf-btn" data-days="1">24H</button>
+                            <button class="tf-btn active" data-days="7">7D</button>
+                            <button class="tf-btn" data-days="30">30D</button>
+                            <button class="tf-btn" data-days="90">90D</button>
+                            <button class="tf-btn" data-days="365">1Y</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                        <div class="chart-tooltip" id="chartTooltip">
+                            <div class="tooltip-price"></div>
+                            <div class="tooltip-date"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Coin List Section -->
+                <section class="coin-list-section">
+                    <div class="coin-list-header">
+                        <h2>Top Cryptocurrencies</h2>
+                        <div class="search-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.35-4.35" />
+                            </svg>
+                            <input type="text" id="searchInput" placeholder="Search coins...">
+                        </div>
+                    </div>
+                    <div class="coin-table-wrapper">
+                        <table class="coin-table" id="coinTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Coin</th>
+                                    <th>Price</th>
+                                    <th>24h %</th>
+                                    <th>Market Cap</th>
+                                    <th>7d Chart</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coinTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Converter Widget -->
+            <section class="converter-section">
+                <h2>💱 Quick Converter</h2>
+                <div class="converter-card">
+                    <div class="converter-input-group">
+                        <label>Amount</label>
+                        <input type="number" id="convertAmount" value="1" min="0" step="any">
+                    </div>
+                    <div class="converter-input-group">
+                        <label>From</label>
+                        <select id="convertFrom">
+                            <option value="bitcoin">Bitcoin (BTC)</option>
+                            <option value="ethereum">Ethereum (ETH)</option>
+                            <option value="solana">Solana (SOL)</option>
+                            <option value="cardano">Cardano (ADA)</option>
+                        </select>
+                    </div>
+                    <div class="converter-swap" id="swapBtn">⇄</div>
+                    <div class="converter-input-group">
+                        <label>To</label>
+                        <select id="convertTo">
+                            <option value="usd">USD ($)</option>
+                            <option value="eur">EUR (€)</option>
+                            <option value="idr">IDR (Rp)</option>
+                            <option value="btc">BTC (₿)</option>
+                        </select>
+                    </div>
+                    <div class="converter-result">
+                        <label>Result</label>
+                        <div class="result-value" id="convertResult">--</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>Built with ❤️ by Andika Zulist — Data from <a href="https://www.coingecko.com/api"
+                    target="_blank">CoinGecko API</a></p>
+            <p class="footer-disclaimer">For educational & portfolio purposes. Not financial advice.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
